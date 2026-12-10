@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  姓名：zhangboxin | 学号：24001010910 | 时间：2026-12-10 | 大模型：Tencent Hunyuan Hy
+  发现页 - 资讯轮播 + 赛事比分 + 新闻列表
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUFF - 发现</title>
+  <link rel="stylesheet" href="css/zbx_main.css">
+</head>
+<body>
+  <header class="zbx_header">
+    <div class="zbx_header-main">
+      <div class="zbx_header-title">发现</div>
+      <div class="zbx_header-actions">
+        <span class="zbx_icon" data-icon="search"></span>
+        <span class="zbx_icon" data-icon="user"></span>
+      </div>
+    </div>
+    <nav class="zbx_tabs" id="zbx_discover_tabs">
+      <a class="zbx_tab zbx_active" onclick="zbx_set_tab('')">发现</a>
+      <a class="zbx_tab" onclick="zbx_set_tab('话题')">话题</a>
+      <a class="zbx_tab" onclick="zbx_set_tab('视频')">视频</a>
+      <a class="zbx_tab" onclick="zbx_set_tab('玩家秀')">玩家秀</a>
+      <a class="zbx_tab" onclick="zbx_set_tab('赛事')">赛事</a>
+      <a class="zbx_tab" onclick="zbx_set_tab('专栏')">专栏</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 轮播图 -->
+    <div class="zbx_banner" id="zbx_banner">
+      <img src="images/news-antifraud.svg" class="zbx_active" alt="防骗指南">
+      <img src="images/news-major.svg" alt="新加坡Major">
+      <img src="images/news-collection.svg" alt="收藏故事">
+      <div class="zbx_dots" id="zbx_dots"></div>
+    </div>
+
+    <!-- 赛事比分 -->
+    <div class="zbx_match-bar">
+      <div class="zbx_match-card">
+        <div class="zbx_match-time">今天 17:00</div>
+        <div class="zbx_match-row"><span>G2</span><span class="zbx_match-score">0 : 0</span><span>NiP</span></div>
+      </div>
+      <div class="zbx_match-card">
+        <div class="zbx_match-time">今天 20:00</div>
+        <div class="zbx_match-row"><span>FUT</span><span class="zbx_match-score">0 : 0</span><span>NAVI</span></div>
+      </div>
+      <div class="zbx_match-card">
+        <div class="zbx_match-time">明天 18:00</div>
+        <div class="zbx_match-row"><span>Astralis</span><span class="zbx_match-score">0 : 0</span><span>FaZe</span></div>
+      </div>
+    </div>
+
+    <!-- 新闻列表 -->
+    <div id="zbx_news_list" style="margin-top:8px"></div>
+    <div style="height:10px"></div>
+  </main>
+
+  <nav class="zbx_nav">
+    <a href="index.html"><span class="zbx_icon" data-icon="home"></span>BUFF</a>
+    <a href="discover.html" class="zbx_active"><span class="zbx_icon" data-icon="compass"></span>发现</a>
+    <a href="inventory.html"><span class="zbx_icon" data-icon="box"></span>库存</a>
+    <a href="store.html"><span class="zbx_icon" data-icon="store"></span>店铺</a>
+    <a href="profile.html"><span class="zbx_icon" data-icon="user"></span>我<i class="zbx_nav-badge">4</i></a>
+  </nav>
+
+  <script src="js/zbx_common.js"></script>
+  <script>
+    let zbx_cat = '';
+
+    // 新闻加载
+    async function zbx_load_news() {
+      const zbx_path = '/news' + (zbx_cat ? '?category=' + encodeURIComponent(zbx_cat) : '');
+      const zbx_res = await zbx_request(zbx_path);
+      if (zbx_res.code !== 0) return;
+      document.getElementById('zbx_news_list').innerHTML = zbx_res.data.list.map((n) => `
+        <a class="zbx_news-card zbx_fade-in" href="news_detail.html?id=${n.zbx_id}">
+          <img src="${n.zbx_image}" alt="">
+          <div class="zbx_content">
+            <h4>${n.zbx_title}</h4>
+            <div class="zbx_news-meta">
+              <span>${n.zbx_category}</span><span>${n.zbx_author}</span>
+              <span><span class="zbx_icon" data-icon="chat" style="font-size:13px"></span> ${n.zbx_likes}</span>
+              <span>👍 ${n.zbx_likes}</span>
+            </div>
+          </div>
+        </a>`).join('');
+      zbx_render_icons(document.getElementById('zbx_news_list'));
+    }
+
+    function zbx_set_tab(cat) {
+      zbx_cat = cat;
+      document.querySelectorAll('#zbx_discover_tabs .zbx_tab').forEach((el, i) => {
+        el.classList.toggle('zbx_active', el.textContent.trim() === (cat || '发现'));
+      });
+      zbx_load_news();
+    }
+
+    // 轮播图（自动播放 + 指示点点击）
+    let zbx_idx = 0;
+    const zbx_imgs = document.querySelectorAll('#zbx_banner img');
+    const zbx_dots = document.getElementById('zbx_dots');
+    zbx_imgs.forEach((_, i) => {
+      const d = document.createElement('span');
+      d.className = 'zbx_dot' + (i === 0 ? ' zbx_active' : '');
+      d.onclick = () => zbx_show(i);
+      zbx_dots.appendChild(d);
+    });
+    function zbx_show(i) {
+      zbx_idx = i;
+      zbx_imgs.forEach((img, j) => img.classList.toggle('zbx_active', j === i));
+      document.querySelectorAll('#zbx_dots .zbx_dot').forEach((d, j) => d.classList.toggle('zbx_active', j === i));
+    }
+    setInterval(() => zbx_show((zbx_idx + 1) % zbx_imgs.length), 3500);
+
+    zbx_load_news();
+  </script>
+</body>
+</html>
