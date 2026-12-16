@@ -124,3 +124,94 @@ INSERT INTO zbx_favorite (zbx_user_id,zbx_item_id) VALUES
 ```
 
 验证结果：zbx_user 8条、zbx_category 10条、zbx_item 16条、zbx_news 10条、zbx_order 10条、zbx_favorite 10条，每表均≥8条真实业务测试数据。
+
+---
+
+## 2026-12-14 饰品图片替换为真实皮肤图片
+
+将 zbx_item 表的饰品图片由自绘 SVG 替换为真实 CS 饰品 PNG（已下载至 frontend/images/ 本地目录，对应初始化脚本 zbx_init.sql 同步更新）。
+
+```sql
+USE zbx_buff;
+UPDATE zbx_item SET zbx_image = REPLACE(zbx_image, '.svg', '.png') WHERE zbx_image LIKE '/images/skin-%.svg';
+```
+
+影响行数：16（zbx_id 1~16 全部饰品记录）。分类图 cat-sticker/cat-filter/cat-collection/cat-major 为前端 index.html 静态引用，同步替换为 .png。
+
+---
+
+## 2026-12-14 新增新加坡Major印花商品数据
+
+首页四宫格"新加坡Major"（zbx_category_id=4）点击后进入饰品市场列表页，补充 10 条 Singapore 2026 印花商品（真实贴纸 PNG 已下载至 frontend/images/，zbx_init.sql 同步追加）。
+
+```sql
+USE zbx_buff;
+INSERT INTO zbx_item (zbx_name,zbx_category_id,zbx_wear,zbx_price,zbx_image,zbx_rarity,zbx_stattrak,zbx_float,zbx_stock,zbx_sales,zbx_description) VALUES
+('印花 | tN1R (Foil) | Singapore 2026',4,'',11.79,'/images/skin-sg-tn1r-foil.png','卓越',0,0.000000,10,326,'2026新加坡Major tN1R闪亮印花，赛事纪念收藏'),
+('印花 | KSCERATO (Foil) | Singapore 2026',4,'',11.00,'/images/skin-sg-kscerato-foil.png','卓越',0,0.000000,59,512,'2026新加坡Major KSCERATO闪亮印花，巴西枪男签名'),
+('印花 | karrigan (Foil) | Singapore 2026',4,'',13.97,'/images/skin-sg-karrigan-foil.png','卓越',0,0.000000,17,418,'2026新加坡Major karrigan闪亮印花，传奇指挥签名'),
+('印花 | dem0n (Foil) | Singapore 2026',4,'',8.99,'/images/skin-sg-dem0n-foil.png','卓越',0,0.000000,58,265,'2026新加坡Major dem0n闪亮印花，新秀选手签名'),
+('印花 | tN1R | Singapore 2026',4,'',2.24,'/images/skin-sg-tn1r.png','高级',0,0.000000,46,890,'2026新加坡Major tN1R普通印花，入门收藏首选'),
+('印花 | Team Spirit (Foil) | Singapore 2026',4,'',6.88,'/images/skin-sg-spirit-foil.png','卓越',0,0.000000,76,634,'2026新加坡Major Team Spirit闪亮队标印花，绿龙战队'),
+('印花 | Nemiga (Foil) | Singapore 2026',4,'',9.50,'/images/skin-sg-nemiga-foil.png','卓越',0,0.000000,33,187,'2026新加坡Major Nemiga闪亮队标印花'),
+('印花 | karrigan | Singapore 2026',4,'',1.85,'/images/skin-sg-karrigan.png','高级',0,0.000000,64,1024,'2026新加坡Major karrigan普通印花'),
+('印花 | Team Spirit | Singapore 2026',4,'',1.66,'/images/skin-sg-spirit.png','高级',0,0.000000,88,956,'2026新加坡Major Team Spirit普通队标印花'),
+('印花 | Nemiga | Singapore 2026',4,'',1.32,'/images/skin-sg-nemiga.png','高级',0,0.000000,47,452,'2026新加坡Major Nemiga普通队标印花');
+```
+
+执行结果：插入 10 行，实际 zbx_id 为 19~28（17/18 为此前测试数据占用）。zbx_wear 为空表示贴纸无磨损，列表页标签回退显示稀有度（卓越/高级）。
+
+---
+
+## 2026-12-14 新增收藏品总览高端枪械数据
+
+首页四宫格"收藏品总览"（zbx_category_id=3）点击后进入饰品市场列表页，补充 10 件真实收藏品系列皮肤（龙狙/咆哮/火蛇/美杜莎/波塞冬/永恒之枪/骑士/伊卡洛斯/猎户/炽烈之焰，PNG 已下载至 frontend/images/，zbx_init.sql 同步追加）。
+
+```sql
+USE zbx_buff;
+INSERT INTO zbx_item (zbx_name,zbx_category_id,zbx_wear,zbx_price,zbx_image,zbx_rarity,zbx_stattrak,zbx_float,zbx_stock,zbx_sales,zbx_description) VALUES
+('AWP | 巨龙传说 (久经沙场)',3,'久经沙场',28999.00,'/images/skin-col-dlore.png','隐秘',0,0.265432,1,2,'古堡激战收藏品，龙狙，CS最传奇皮肤之一'),
+('M4A4 | 咆哮 (久经沙场)',3,'久经沙场',26500.00,'/images/skin-col-howl.png','隐秘',0,0.298765,1,3,'猎杀者收藏品，咆哮，因侵权绝版的狼头涂装'),
+('AK-47 | 火蛇 (略有磨损)',3,'略有磨损',3980.00,'/images/skin-col-fireserpent.png','隐秘',0,0.112345,2,15,'英勇收藏品，火蛇，绿色蛇纹经典AK皮肤'),
+('AWP | 美杜莎 (久经沙场)',3,'久经沙场',8900.00,'/images/skin-col-medusa.png','隐秘',0,0.234567,1,6,'神魔收藏品，美杜莎，蛇发女妖冷艳涂装'),
+('M4A4 | 波塞冬 (崭新出厂)',3,'崭新出厂',6800.00,'/images/skin-col-poseidon.png','隐秘',0,0.023456,1,9,'神魔收藏品，波塞冬，海神三叉戟主题'),
+('AWP | 永恒之枪 (久经沙场)',3,'久经沙场',21500.00,'/images/skin-col-gungnir.png','隐秘',0,0.287654,1,4,'挪威人收藏品，永恒之枪冈格尼尔，北欧神话涂装'),
+('M4A1-S | 骑士 (崭新出厂)',3,'崭新出厂',3200.00,'/images/skin-col-knight.png','隐秘',0,0.012345,2,18,'圣马克镇收藏品，骑士，黑金中世纪铠甲风'),
+('M4A1-S | 伊卡洛斯的陨落 (崭新出厂)',3,'崭新出厂',1450.00,'/images/skin-col-icarus.png','隐秘',0,0.034567,3,42,'神魔收藏品，伊卡洛斯，太阳神话题材涂装'),
+('USP-S | 猎户 (崭新出厂)',3,'崭新出厂',320.00,'/images/skin-col-orion.png','保密',0,0.045678,5,96,'猎杀者收藏品，猎户，橙黑星空主题手枪'),
+('沙漠之鹰 | 炽烈之焰 (崭新出厂)',3,'崭新出厂',780.00,'/images/skin-col-blaze.png','保密',0,0.008765,4,73,'炙热沙城收藏品，炽烈之焰，火焰涂装沙鹰');
+```
+
+执行结果：插入 10 行，实际 zbx_id 为 29~38。
+
+---
+
+## 2026-12-14 发现页社区化：资讯表加字段与新帖子
+
+发现页还原真实 BUFF 社区帖子流（头像/昵称/等级/评论数/点赞），zbx_news 表新增 zbx_avatar、zbx_comments 两列，并新增 2 条新加坡Major玩家秀帖子（zbx_init.sql 已同步表结构与数据）。
+
+```sql
+USE zbx_buff;
+ALTER TABLE zbx_news
+  ADD COLUMN zbx_avatar VARCHAR(255) COMMENT '作者头像' AFTER zbx_author,
+  ADD COLUMN zbx_comments INT DEFAULT 0 COMMENT '评论数' AFTER zbx_likes;
+
+UPDATE zbx_news SET zbx_avatar = CASE zbx_author
+  WHEN 'BUFF安全中心' THEN '/images/avatar1.svg'
+  WHEN '电竞观察员' THEN '/images/avatar3.svg'
+  WHEN 'CS2资讯' THEN '/images/avatar4.svg'
+  WHEN '转载BOT' THEN '/images/avatar5.svg'
+  WHEN 'BUFF运营' THEN '/images/avatar6.svg'
+  WHEN 'V社官方' THEN '/images/avatar7.svg'
+  WHEN '老枪收集者' THEN '/images/avatar4.svg'
+  WHEN '饰品测评君' THEN '/images/avatar8.svg'
+  WHEN '饰品百科' THEN '/images/avatar2.svg'
+  ELSE '/images/avatar1.svg' END,
+  zbx_comments = ROUND(zbx_likes * 0.55);
+
+INSERT INTO zbx_news (zbx_title,zbx_summary,zbx_content,zbx_image,zbx_category,zbx_author,zbx_avatar,zbx_views,zbx_likes,zbx_comments) VALUES
+('【新加坡Major战队数据】黑豹夺冠新加坡Major除了黑闪和卡神稳定carry外，教父在个人火力上也是有正面贡献','整个第三阶段教父打出了79火力值，1.07Rating的钢枪指挥数据，谁能想到一个35岁老头能打出这种数据。NAVI全队看起来很平均，但是缺少了一个曾经的核心火力点，决赛的发挥证明了团队协作的重要性。','黑豹FURIA在新加坡Major总决赛3:1战胜NAVI夺冠。整个第三阶段教父FalleN打出了79火力值、1.07Rating的钢枪指挥数据，作为一名35岁的老将指挥，这样的个人火力贡献令人惊叹。makazze以69火力值成为队内第二输出点。NAVI全队数据看起来很平均，但缺少一个能够在关键时刻站出来的核心火力点，这也是他们决赛失利的重要原因。','/images/news-major-data.svg','玩家秀','Bu33','/images/avatar3.svg',2360,24,16),
+('【Major观赛日记】决赛现场的氛围太燃了，黑豹粉丝太幸福','从小组赛一路追到决赛，教父的每一次残局都让人热血沸腾。分享一下现场拍到的奖杯和应援，明年Major继续冲！','从小组赛一路追到决赛，见证黑豹FURIA捧起新加坡Major冠军奖杯。教父FalleN的每一次残局都让人热血沸腾，karrigan虽然没能带队走到最后，但这位传奇指挥的表现依然值得尊敬。分享现场拍到的奖杯和应援照片，明年Major继续冲！','/images/news-major.svg','玩家秀','治疗型高松灯','/images/avatar6.svg',1890,42,18);
+```
+
+执行结果：ALTER 成功（2 列），UPDATE 10 行，INSERT 2 行（zbx_id 11、12）。另补齐此前缺失的 4 张新闻封面素材 news-collection/news-tec9/news-float/news-market.svg，新增 news-falcons.svg 轮播横幅与 news-major-data.svg 帖子数据图。

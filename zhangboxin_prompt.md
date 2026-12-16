@@ -38,3 +38,20 @@
 2026-12-10 13:52 | 补充编写 README.md、backend/zbx_interface.md（全部接口含请求响应示例）、backend/zbx_database.md（全部SQL按执行顺序）、更新 zbx_init.sql 与数据库文档一致 | Tencent Hunyuan Hy
 
 2026-12-10 13:53 | 最终自查：文件头注释全覆盖、命名zbx_前缀、无CDN链接、detail页不在index入口、记录文件追加写入、Git初始化与提交 | Tencent Hunyuan Hy
+
+2026-12-10 14:05 | 把这个项目上传到 https://github.com/xintailang/zhangboxin910sanjixiangmu.git（此前也要求上传到 https://xintailang.github.io/910zhangboxin/ 对应仓库，后改为新仓库） | DeepSeek-V4.1-Flash
+
+2026-12-10 14:17 | 我上传的目的，是让别人能看到我的项目演示，像（BUFF首页截图）这样，现在是点进去不一样 → 诊断：Pages 渲染 README 且前端接口写死 localhost:8910；方案选择 Pages 静态演示：zbx_common.js 增加演示模式（内置示例数据、相对资源路径、演示登录与后台数据），新增仓库根 index.html 跳转 frontend/index.html | DeepSeek-V4.1-Flash
+
+2026-12-14 | 帮我启动这个项目看看效果 → 启动后端 node server.js（8910），发现 MySQL caching_sha2_password 认证报错 PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED，在 backend/models/zbx_db.js 连接池增加 allowPublicKeyRetrieval: true 后重启；验证 /api/home、/api/login 正常，浏览器确认首页、发现页真实接口数据渲染通过 | Kimi-K3.1-Pro
+
+2026-12-14 | 帮我把这个项目里面的图片换成这种一样的（真实BUFF首页截图，真实CS饰品图片）→ 通过 ByMykel/CSGO-API 元数据匹配并下载 20 张真实饰品/贴纸 PNG 到 frontend/images/（16件饰品+4张分类图，如 AK-47 Redline、蝴蝶刀伽玛多普勒、NiKo上海2024金色印花、龙狙等）；同步更新数据库 zbx_item.zbx_image、zbx_init.sql、zbx_common.js 演示数据、index.html 静态引用为 .png；删除被替换的 20 个旧 SVG；zbx_database.md 追加 UPDATE 语句；浏览器验证首页/列表/详情页图片全部加载正常 | Kimi-K3.1-Pro
+
+2026-12-14 | 这个新加坡Major的页面（BUFF饰品市场 Singapore 2026 印花列表截图）→ 下载 10 张真实 Singapore 2026 贴纸 PNG（tN1R/KSCERATO/karrigan/dem0n/Team Spirit/Nemiga 闪亮及普通款）；数据库与 zbx_init.sql、zbx_common.js 演示数据同步新增 10 条 category_id=4 印花商品（id 19-28，价格与在售件数按截图）；list.html 卡片调整为贴纸显示稀有度标签（卓越紫/高级蓝）+件在售；css 图片 object-fit 改 contain 灰底完整展示；zbx_database.md 追加 INSERT；浏览器验证首页点击新加坡Major→列表10张贴纸→详情页全部通过 | Kimi-K3.1-Pro
+
+2026-12-14 | 这是收藏品总览（同一张印花截图，经确认收藏品总览放收藏品枪械）→ 下载 10 张真实收藏品枪械 PNG（龙狙/咆哮/火蛇/美杜莎/波塞冬/永恒之枪/骑士/伊卡洛斯/猎户/炽烈之焰）；数据库与 zbx_init.sql、zbx_common.js 同步新增 10 条 category_id=3 商品（id 29-38）；zbx_database.md 追加 INSERT；浏览器验证 list.html?category=3 列表与龙狙详情页全部通过 | Kimi-K3.1-Pro
+
+2026-12-14 | 这是发现界面（真实BUFF发现页截图：Falcons官宣轮播横幅、G2 2:1 1win与NAVI 1:3 FURIA已结束赛事卡片、Bu33新加坡Major战队数据社区帖子流）→ 新增 news-falcons.svg 横幅（带标题条轮播）、news-major-data.svg 选手数据雷达图，补齐缺失的 collection/tec9/float/market 4张新闻封面；zbx_news 表加 zbx_avatar/zbx_comments 列并 UPDATE 头像映射，INSERT Bu33与治疗型高松灯2条玩家秀帖子（id 11/12）；discover.html 改为已结束赛事卡片（队标/比分/更多比赛）+社区帖子卡片（头像/昵称/Lv/时间/正文/封面/分享评论点赞）；css 追加帖子与赛事样式；init.sql、演示数据、zbx_database.md 同步；浏览器验证轮播/赛事/帖子/玩家秀tab筛选全部通过 | Kimi-K3.1-Pro
+
+2026-12-16 | 帮我把这个项目交到这里面（高级网页设计课堂档案页截图，d:\wangyesheji 的 index.html 目录页）→ 因归档站为纯静态站点无法运行 Express+MySQL，采用静态演示副本方案：将 frontend/ 整体复制为 d:\wangyesheji\buff-demo（80 个文件、图片全本地、无 CDN），副本内 zbx_common.js 的 ZBX_DEMO 固定为 true 用内置示例数据渲染；归档 index.html 新增编号 11 卡片「综合项目 · BUFF 饰品交易平台」指向 buff-demo/index.html，收录数 10→11、Coming Soon 顺延为 12；归档 zbx_prompt.md 追加本节提示词与处理思路；本地 8899 端口起服务器验证目录卡片跳转、副本首页渲染、12 张图片零破图 | DeepSeek-V4.1-Flash
+

@@ -81,13 +81,13 @@
       document.getElementById('zbx_list_grid').innerHTML = zbx_d.list.map((it) => `
         <a class="zbx_inv-card zbx_fade-in" href="detail.html?id=${it.zbx_id}">
           <div class="zbx_goods-img-wrap">
-            <span class="zbx_wear-tag zbx_wear-1">${it.zbx_wear || '全新'}</span>
+            <span class="zbx_wear-tag ${!it.zbx_wear && it.zbx_rarity === '卓越' ? 'zbx_wear-2' : 'zbx_wear-1'}">${it.zbx_wear || it.zbx_rarity || '全新'}</span>
             <img class="zbx_goods-img" src="${it.zbx_image}" alt="${it.zbx_name}">
           </div>
           <div class="zbx_goods-info">
             <div class="zbx_goods-name">${it.zbx_name}</div>
             <div class="zbx_goods-price">${zbx_price(it.zbx_price)}</div>
-            <div class="zbx_goods-meta"><span>${it.zbx_rarity || '普通'}</span><span>${it.zbx_sales}成交</span></div>
+            <div class="zbx_goods-meta"><span>${it.zbx_rarity || '普通'}</span><span>${it.zbx_stock}件在售</span></div>
           </div>
         </a>`).join('') || '<div class="zbx_empty" style="grid-column:1/-1"><div class="zbx_logo">BUFF</div><p>暂无相关数据</p></div>';
       // 分页按钮

@@ -120,7 +120,7 @@ ul, ol { list-style: none; }
 /* ========== 双列商品卡 ========== */
 .zbx_pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 14px 12px; }
 .zbx_goods-card { background: #fff; border-radius: 8px; overflow: hidden; }
-.zbx_goods-img { width: 100%; aspect-ratio: 16/10; object-fit: cover; background: #222; }
+.zbx_goods-img { width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #222; }
 .zbx_goods-info { padding: 8px 10px; }
 .zbx_goods-name { font-size: 12px; line-height: 1.4; height: 34px; overflow: hidden; }
 .zbx_goods-price { color: #f08020; font-weight: 700; font-size: 14px; margin-top: 4px; }
@@ -279,6 +279,32 @@ ul, ol { list-style: none; }
 .zbx_match-time { font-size: 11px; color: #fff; background: #8a8fa0; border-radius: 4px 4px 0 0; margin: -10px -10px 8px; padding: 4px 8px; }
 .zbx_match-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 2px 0; }
 .zbx_match-score { font-weight: 700; font-size: 14px; }
+
+/* ========== 发现页：赛事卡片与社区帖子 ========== */
+.zbx_banner-caption { position: absolute; left: 12px; right: 12px; bottom: 24px; color: #fff; font-size: 14px; text-shadow: 0 1px 4px rgba(0,0,0,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zbx_match-teams { display: flex; align-items: center; justify-content: space-between; }
+.zbx_match-teams .zbx_match-score { font-size: 13px; color: #333; }
+.zbx_match-teams .zbx_match-score b { font-size: 22px; }
+.zbx_match-score .zbx_win { color: #3fa66a; }
+.zbx_team-logo { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; font-family: Arial, sans-serif; }
+.zbx_team-g2 { background: #1d2b45; }
+.zbx_team-1win { background: #e8b23a; color: #1d2b45; }
+.zbx_team-navi { background: #f5d323; color: #222; font-size: 9px; }
+.zbx_team-furia { background: #222; }
+.zbx_team-names { display: flex; justify-content: space-between; font-size: 11px; color: #666; margin-top: 6px; }
+.zbx_match-more { align-self: center; color: #4a7bf0; font-size: 12px; white-space: nowrap; padding: 0 4px; flex-shrink: 0; }
+.zbx_post { display: block; background: #fff; border-radius: 10px; margin: 10px 12px; padding: 12px 14px; color: inherit; }
+.zbx_post-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.zbx_post-avatar { width: 38px; height: 38px; border-radius: 50%; background: #222; object-fit: cover; }
+.zbx_post-nick { font-size: 13px; font-weight: 600; }
+.zbx_post-level { font-size: 10px; color: #4a7bf0; background: #eaf0fe; border-radius: 3px; padding: 0 4px; margin-left: 5px; font-weight: 400; }
+.zbx_post-time { font-size: 11px; color: #aaa; margin-top: 2px; }
+.zbx_post-text { font-size: 14px; line-height: 1.7; color: #1a1a1a; }
+.zbx_post-summary { font-size: 13px; line-height: 1.7; color: #444; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.zbx_post-full { color: #4a7bf0; }
+.zbx_post-img { width: 100%; border-radius: 8px; margin-top: 8px; background: #0d1420; display: block; }
+.zbx_post-actions { display: flex; justify-content: space-around; margin-top: 10px; color: #888; font-size: 12px; }
+.zbx_post-actions .zbx_icon svg { width: 16px; height: 16px; vertical-align: -3px; }
 
 /* ========== 后台管理 ========== */
 .zbx_admin { max-width: 100%; padding: 0; }
