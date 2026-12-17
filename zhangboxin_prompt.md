@@ -59,3 +59,7 @@
 
 2026-12-17 | 我的后端是移动端，帮我改为pc端 → 定位根因：zbx_main.css 全局 body{max-width:480px} 把后台管理也锁在手机宽度，仅仪表盘用内联样式覆盖；修复：css 末尾新增「后台管理（PC 端布局）」区块（body.zbx_admin-page 全宽、220px sticky 侧栏、主区 24/32 padding、表格单元格加大、modal 560px、≤900px 收窄），5 个 admin 页面 body 加 zbx_admin-page 类，items/news/users/categories 收敛重复行内样式为统一 class；浏览器验证 body 宽度等于视口、侧栏 sticky、四页布局一致、无控制台报错 | DeepSeek-V4.1-Flash
 
+2026-12-17 | 我这个一打开就闪退（截图：开始菜单 MySQL 8.0 Command Line Client - Unicode）→ 诊断：MySQL80 服务正常，该快捷方式命令为 mysql.exe -uroot -p，双击后需手输密码，输错即退出并关闭窗口故显示为闪退；新增 backend/zbx_open_db.bat 双击直连数据库，账号密码从同目录 .env 读取不硬编码，脚本用纯 ASCII 规避 cmd 代码页（65001/936）导致的乱码与命令误判；实测连接成功并返回 zbx_item 38 行 | DeepSeek-V4.1-Flash
+
+2026-12-17 | 打不开，还是直接闪退 → 实测开始菜单快捷方式参数为 --defaults-file="C:\Program Files\MySQL\MySQL Server 8.0\my.ini"，该文件不存在（真实位置 C:\ProgramData\MySQL\MySQL Server 8.0\my.ini），mysql 启动即报 Fatal error in defaults handling 并退出，这才是闪退根因；改用正确路径测试可正常连接；因 ProgramData 开始菜单 lnk 需管理员权限无法改写，改为在桌面创建 BUFF-MySQL.lnk 指向 backend/zbx_open_db.bat（自动列出 6 张表并进入 mysql>）；bat 增加 %TEMP%\zbx_db_log.txt 日志便于定位 | DeepSeek-V4.1-Flash
+
