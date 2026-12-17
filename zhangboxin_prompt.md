@@ -55,3 +55,7 @@
 
 2026-12-16 | 帮我把这个项目交到这里面（高级网页设计课堂档案页截图，d:\wangyesheji 的 index.html 目录页）→ 因归档站为纯静态站点无法运行 Express+MySQL，采用静态演示副本方案：将 frontend/ 整体复制为 d:\wangyesheji\buff-demo（80 个文件、图片全本地、无 CDN），副本内 zbx_common.js 的 ZBX_DEMO 固定为 true 用内置示例数据渲染；归档 index.html 新增编号 11 卡片「综合项目 · BUFF 饰品交易平台」指向 buff-demo/index.html，收录数 10→11、Coming Soon 顺延为 12；归档 zbx_prompt.md 追加本节提示词与处理思路；本地 8899 端口起服务器验证目录卡片跳转、副本首页渲染、12 张图片零破图 | DeepSeek-V4.1-Flash
 
+2026-12-17 | 我的后端添加饰品，前端没有，后端也没有 → 排查：8910 后端未运行；重启后实测 POST /api/admin/items 正常落库、GET 列表正常返回；进一步查到用户新增记录（zbx_id=39 名称"123"）其实已入库，异常在于 zbx_category_id 填成不存在的 88888 且 zbx_image 填成 "111"，前台按真实分类 1~10 过滤故永远查不到；修复 admin/items.html 的"所属分类"由手填数字改为从 /api/admin/categories 拉取的真实分类下拉，图片路径标签补充示例；浏览器验证下拉含 10 个分类、新增后后台首行与前台分类页均可见、控制台无报错；清理验证数据 | DeepSeek-V4.1-Flash
+
+2026-12-17 | 我的后端是移动端，帮我改为pc端 → 定位根因：zbx_main.css 全局 body{max-width:480px} 把后台管理也锁在手机宽度，仅仪表盘用内联样式覆盖；修复：css 末尾新增「后台管理（PC 端布局）」区块（body.zbx_admin-page 全宽、220px sticky 侧栏、主区 24/32 padding、表格单元格加大、modal 560px、≤900px 收窄），5 个 admin 页面 body 加 zbx_admin-page 类，items/news/users/categories 收敛重复行内样式为统一 class；浏览器验证 body 宽度等于视口、侧栏 sticky、四页布局一致、无控制台报错 | DeepSeek-V4.1-Flash
+
